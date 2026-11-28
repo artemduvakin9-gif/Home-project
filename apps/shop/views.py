@@ -1,3 +1,5 @@
+from django.contrib.auth.decorators import login_required
+
 from django.shortcuts import get_object_or_404, redirect, render
 
 from shop.forms import ProductForm
@@ -14,7 +16,7 @@ def get_product_detail_view(request, product_id):
 
 
 
-
+@login_required
 def product_add_view(request):
     form = ProductForm(request.POST or None)
 
