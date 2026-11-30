@@ -22,7 +22,9 @@ def product_add_view(request):
 
     if request.method == "POST":
         if form.is_valid():
-            product = form.save()
+            product = form.save(commit=False)
+            product.author = request.user
+            product.save()
             return redirect('shop:product_detail', product_id=product.id)
 
     return render(
@@ -38,6 +40,8 @@ def product_add_view(request):
 
 def product_edit_view(request, product_id):
     product = get_object_or_404(Product, id=product_id)
+    if request.user != product.author:
+        return render(request, 'shop/pages/not_allowed.html')
 
     extra_context={
         "product_name": "Редактировать товар",
@@ -73,6 +77,8 @@ def product_edit_view(request, product_id):
 
 def product_remove_view(request, product_id):
     product = get_object_or_404(Product, id=product_id)
+    if request.user != product.author:
+        return render(request, 'shop/pages/not_allowed.html')
 
     if request.method == "POST":
         product.delete()

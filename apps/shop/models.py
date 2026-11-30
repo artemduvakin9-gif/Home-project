@@ -15,6 +15,7 @@ class Product(models.Model):
     )
 
     class Meta:
+        ordering = ['-created_at']
         verbose_name = 'товар' 
         verbose_name_plural = 'товары'
         db_table = 'blog_products'
