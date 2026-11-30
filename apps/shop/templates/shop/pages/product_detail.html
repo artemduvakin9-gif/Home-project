@@ -15,7 +15,11 @@
     <p>{{ product.text }}</p>
     <p>Цена (В рублях): {{ product.price }}</p>
     <p>{{ product.created_at|date:"d.m.Y H:i" }}</p>
-    <p>Автор: {{ product.author }} </p>
+    <p>Автор: 
+        <a href="{% url "users:profile" username=product.author.username %}">
+            {{ product.author }}
+        </a> 
+    </p>
     {% if request.user == product.author %}
         <a href="{% url 'shop:product_edit' product_id=product.id%}">Редактировать</a>
 

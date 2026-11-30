@@ -1,0 +1,35 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block page_title %}
+    Профиль
+{% endblock page_title %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'users/static/css/profile.css' %}">
+{% endblock styles %}
+
+{% block page_content %}
+    {% if user == request.user %}
+        <h1>Мой профиль</h1>
+    {% else %}
+        <h1>Профиль Пользователя {{ user }}</h1>
+    {% endif %}
+
+    {% if products %}
+        {% for product in products %}
+        <div class="product-container">
+            <h2>
+                Название Товара:
+                <a href="{% url "shop:product_detail" product_id=product.id %}">
+                    {{ product.product_name }}
+                </a>
+            </h2>
+            <p>Описание: {{ product.text }}</p>
+            <small>Дата товара: {{ product.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Постов нет. Иди отсюда!</p>
+    {% endif %}
+{% endblock page_content %}

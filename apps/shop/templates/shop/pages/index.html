@@ -25,7 +25,11 @@
                 <p>Описание: {{ product.text }}</p>
                 <p>Цена (в рублях): {{ product.price }}</p>
                 <small>Дата выпуска товара: {{ product.created_at|date:"d.m.Y H:i" }}</small>
-                <p>Автор: {{ product.author }} </p>
+                <p>Автор:  
+                    <a href="{% url "users:profile" username=product.author.username %}">
+            {{ product.author }}
+                    </a> 
+                </p>
             </div>
         {% endfor %}
     {% else %}
